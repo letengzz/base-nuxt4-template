@@ -2,5 +2,15 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
+  css: ['~/assets/scss/base/index.scss'],
+   vite: {
+    css: {
+      preprocessorOptions: {
+        scss: {
+          additionalData: '@use "~/assets/scss/settings/index.scss" as *;',
+        },
+      },
+    },
+  },
   modules: ['@nuxt/eslint','@vueuse/nuxt']
 })
